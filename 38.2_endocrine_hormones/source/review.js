@@ -1,4 +1,4 @@
-// Answers to the Chapter 38 Chapter Review (textbook pp. 731–732) as a Word file: ../38장_복습문제_풀이.docx
+// Answers to the Chapter 38 Chapter Review (textbook pp. 731–732) as a Word file: ../복습문제_이태훈.docx
 // Run: node review.js
 const fs = require("fs");
 const path = require("path");
@@ -6,7 +6,7 @@ const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Foote
 
 const FONT = "맑은 고딕";
 const SLATE = "5C6B7A", NAVY = "12304A", TEAL = "167D8C";
-const OUT = path.join(__dirname, "..", "38장_복습문제_풀이.docx");
+const OUT = path.join(__dirname, "..", "복습문제_이태훈.docx");
 
 // Each item: [question number/label, question (short), answer lines]. **bold** marks the key answer.
 const SECTIONS = [

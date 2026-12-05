@@ -1,7 +1,7 @@
 // Chapter 38.2 "How Do Endocrine Hormones Produce Their Effects?" — presentation decks with a Korean
 // read-aloud script in the speaker notes: English slides (main) and the same slides in Korean (ko).
 // Build (from this folder):  npm install  &&  npm run build
-//   → writes ../38.2_Endocrine_Hormones.pptx with its script (_script.docx, _script.md) and ../38.2_Endocrine_Hormones_Korean.pptx
+//   → writes "../38_2 이태훈.pptx" with its script (_대본.docx, _대본.md) and "../38_2 이태훈_한글판.pptx"
 // Helpers and the PowerPoint clean-up step come from the 32.1 Homeostasis deck (../../32.1_homeostasis/source).
 const path = require("path");
 const fs = require("fs");
@@ -22,7 +22,7 @@ const VARIANT = process.argv[2] || "main";
 if (!["main", "ko"].includes(VARIANT)) throw new Error(`unknown variant "${VARIANT}" (use main or ko)`);
 const KO = VARIANT === "ko";
 const L = (en, ko) => (KO ? ko : en);
-const FILE = { main: "38.2_Endocrine_Hormones.pptx", ko: "38.2_Endocrine_Hormones_Korean.pptx" }[VARIANT];
+const FILE = { main: "38_2 이태훈.pptx", ko: "38_2 이태훈_한글판.pptx" }[VARIANT];
 const OUT = path.resolve(process.argv[3] || path.join(__dirname, "..", FILE));
 const NOTES = require("./notes.js"); // both decks share the Korean read-aloud script
 function NOTE(id) {
@@ -917,11 +917,11 @@ async function build() {
       "",
       ...OUTLINE.flatMap((o, i) => [`## ${i + 1}. ${o.title}`, "", `*${o.kr}*`, "", NOTE(o.id).split("\n").join("\n\n"), ""]),
     ].join("\n");
-    const mdPath = OUT.replace(/\.pptx$/i, "_script.md");
+    const mdPath = OUT.replace(/\.pptx$/i, "_대본.md");
     fs.writeFileSync(mdPath, md);
     console.log("wrote", mdPath, `(about ${minutes} min to read aloud)`);
 
-    const docxPath = OUT.replace(/\.pptx$/i, "_script.docx");
+    const docxPath = OUT.replace(/\.pptx$/i, "_대본.docx");
     fs.writeFileSync(docxPath, await scriptDocx(minutes));
     console.log("wrote", docxPath);
   }
