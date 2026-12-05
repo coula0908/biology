@@ -665,73 +665,53 @@ SL.compare = async () => {
   s.addNotes(NOTE("compare"));
 };
 
-SL.negfb = async () => {
-  const s = contentSlide(null, L("PART 4 · FEEDBACK", "PART 4 · 피드백"), T_PART, L("Negative Feedback Regulates Most Hormone Release", "호르몬 분비는 대개 음성피드백으로 조절된다"), "호르몬 분비는 대개 음성피드백으로 조절된다 — 항이뇨호르몬(ADH)의 예");
-  card(s, 0.6, 1.55, 12.13, 1.05, { fill: C.accent2, transparency: 85, r: 0.16 });
-  text(s, L([b("Negative feedback", { color: C.accent2 }), t(" — a change causes responses that "), b("counteract the change"), t(" and restore the system to its original condition.")], [b("음성피드백", { color: C.accent2 }), t(" — 변화가 "), b("그 변화를 거스르는"), t(" 반응을 일으켜, 시스템을 원래 상태로 되돌린다.")]), 0.9, 1.55, 11.6, 1.05, { fontSize: 21, valign: "middle" });
+SL.feedback = async () => {
+  const s = contentSlide(null, L("PART 4 · FEEDBACK", "PART 4 · 피드백"), T_PART, L("Feedback Regulates Hormone Release", "피드백이 호르몬 분비를 조절한다"), "피드백이 호르몬 분비를 조절한다 — 대부분은 음성피드백(ADH), 드물게 양성피드백(출산)");
+  // ---- left: negative feedback, the ADH example (the new part of 38.2)
+  const LX = 0.6, LW = 7.75;
+  card(s, LX, 1.55, LW, 0.85, { fill: C.accent2, transparency: 85, r: 0.14 });
+  text(s, L([b("Negative feedback", { color: C.accent2 }), t(" (most hormones): the response "), b("counteracts the change"), t(".")], [b("음성피드백", { color: C.accent2 }), t(" (대부분의 호르몬): 반응이 "), b("변화를 거스른다"), t(".")]), LX + 0.25, 1.55, LW - 0.4, 0.85, { fontSize: 20, valign: "middle" });
   const lanes = [
-    { y: 2.85, col: C.accent1, chain: [
-      [fa.FaRunning, L("Jog on a hot day: lose about 1 L (a quart) of water in sweat", "더운 날 달리기: 땀으로 물 약 1 L를 잃음")],
+    { y: 2.6, col: C.accent1, chain: [
+      [fa.FaRunning, L("Jog: lose about 1 L of water in sweat", "달리기: 땀으로 물 약 1 L를 잃음")],
       [fa.FaBrain, L("Pituitary gland releases ADH", "뇌하수체가 ADH를 분비")],
-      [gi.GiKidneys, L("Kidneys reabsorb water", "콩팥이 물을 재흡수")],
-      [fa.FaTint, L("Small amount of very concentrated urine", "아주 진한 소변을 조금만 만듦")],
+      [gi.GiKidneys, L("Kidneys reabsorb water → a little concentrated urine", "콩팥이 물을 재흡수 → 진한 소변을 조금")],
     ] },
-    { y: 4.95, col: C.accent2, chain: [
+    { y: 4.55, col: C.accent2, chain: [
       [fa.FaGlassWhiskey, L("Drink 2 L — twice what you lost", "잃은 양의 두 배인 물 2 L를 마심")],
-      [fa.FaBrain, L("Blood volume back to normal → ADH secretion turned off", "혈액량이 정상으로 → ADH 분비 중단")],
-      [gi.GiKidneys, L("Kidneys stop reabsorbing the extra water", "콩팥이 여분의 물을 재흡수하지 않음")],
+      [fa.FaBrain, L("ADH secretion is turned off", "ADH 분비가 멈춤")],
       [fa.FaTint, L("Watery urine removes the extra water", "묽은 소변으로 여분의 물을 내보냄")],
     ] },
   ];
-  const w = 2.82, gap = 0.283;
+  const w = 2.27, gap = 0.47, h = 1.78;
   for (const ln of lanes) {
-    for (let i = 0; i < 4; i++) {
-      const x = 0.6 + i * (w + gap), [I, str] = ln.chain[i];
-      card(s, x, ln.y, w, 1.9, { fill: i === 0 ? ln.col : C.background2, transparency: i === 0 ? 85 : undefined, r: 0.14 });
-      await iconCircle(s, x + 0.18, ln.y + 0.2, 0.62, I, { bg: ln.col, name: str });
-      text(s, str, x + 0.18, ln.y + 0.9, w - 0.3, 0.95, { fontSize: 16, bold: i === 0 });
-      if (i < 3) arrow(s, x + w + 0.03, ln.y + 0.95, x + w + gap - 0.03, ln.y + 0.95, { col: ln.col, w: 3 });
+    for (let i = 0; i < 3; i++) {
+      const x = LX + i * (w + gap), [I, str] = ln.chain[i];
+      card(s, x, ln.y, w, h, { fill: i === 0 ? ln.col : C.background2, transparency: i === 0 ? 85 : undefined, r: 0.14 });
+      await iconCircle(s, x + 0.18, ln.y + 0.18, 0.6, I, { bg: ln.col, name: str });
+      text(s, str, x + 0.18, ln.y + 0.86, w - 0.3, 0.88, { fontSize: 16, bold: i === 0 });
+      if (i < 2) arrow(s, x + w + 0.06, ln.y + h / 2, x + w + gap - 0.06, ln.y + h / 2, { col: ln.col, w: 3 });
     }
   }
-  s.addNotes(NOTE("negfb"));
-};
-
-SL.posfb = async () => {
-  const s = contentSlide(null, L("PART 4 · FEEDBACK", "PART 4 · 피드백"), T_PART, L("Positive Feedback: Rare and Temporary", "양성피드백: 드물고 일시적이다"), "드물게는 양성피드백이 호르몬 분비를 일시적으로 조절한다 — 출산과 옥시토신");
-  card(s, 0.6, 1.55, 4.6, 5.3, { fill: C.accent1, transparency: 87, r: 0.16 });
-  text(s, L([b("Positive feedback", { color: C.accent1, fontSize: 24, breakLine: true }), t("a change produces a response that "), b("enhances the change"), t(".")], [b("양성피드백", { color: C.accent1, fontSize: 24, breakLine: true }), t("변화가 "), b("그 변화를 더 키우는"), t(" 반응을 일으킨다.")]), 0.9, 1.75, 4.05, 1.6, { fontSize: 20 });
-  text(s, L([b("It cannot continue indefinitely.", { breakLine: true }), t("When the infant is born, the cervix is no longer stretched, so oxytocin release stops.")], [b("양성피드백은 무한히 계속될 수 없다.", { breakLine: true }), t("아기가 태어나면 자궁경부가 더 이상 늘어나지 않으므로, 옥시토신 분비가 멈춘다.")]), 0.9, 3.55, 4.05, 2.0, { fontSize: 19 });
-  await iconCircle(s, 0.95, 5.75, 0.85, fa.FaBaby, { bg: C.accent1, name: "birth" });
-  text(s, L("birth ends the loop", "출산이 고리를 끝낸다"), 1.95, 5.75, 3.0, 0.85, { fontSize: 18, bold: true, color: C.accent1, valign: "middle" });
-  // loop of four nodes around a centre
-  const cx = 8.95, cy = 4.2, R = 1.95;
-  s.addShape(S.OVAL, { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R, fill: { type: "none" }, line: { color: C.accent1, width: 3, dashType: "dash" }, objectName: "loop" });
-  text(s, L("more and more", "점점 더 강하게"), cx - 0.95, cy - 0.45, 1.9, 0.9, { fontSize: 17, bold: true, italic: true, color: C.accent1, align: "center", valign: "middle" });
-  await ic(s, fa.FaSyncAlt, HEX.coral, cx - 0.25, cy + 0.35, 0.5, "loop");
-  const nodes = L([
-    "Uterine contractions push the baby’s head against the cervix",
-    "Cervix stretches",
-    "Nerve signals to the mother’s brain → oxytocin released",
-    "Oxytocin → stronger uterine contractions",
-  ], [
-    "자궁 수축이 아기의 머리를 자궁경부 쪽으로 민다",
-    "자궁경부가 늘어난다",
-    "어머니의 뇌로 신경 신호 → 옥시토신 분비",
-    "옥시토신 → 더 강한 자궁 수축",
-  ]);
-  const pos = [[cx, cy - R], [cx + R + 0.3, cy], [cx, cy + R], [cx - R - 0.3, cy]];
-  const bw = [3.6, 2.2, 3.6, 2.2], bh = 1.0;
-  for (let i = 0; i < 4; i++) {
-    const [px, py] = pos[i];
-    s.addText(nodes[i], { shape: S.ROUNDED_RECTANGLE, x: px - bw[i] / 2, y: py - bh / 2, w: bw[i], h: bh, rectRadius: 0.14, fill: { color: HEX.white }, line: { color: C.accent1, width: 2 }, fontSize: 17, bold: i === 2, color: C.text1, align: "center", valign: "middle", margin: 0.08, isTextBox: true });
-  }
-  // arrowheads (clockwise) on the circle between nodes
-  const ah = [[45], [135], [225], [315]];
-  for (const [deg] of ah) {
-    const a = (deg * Math.PI) / 180, x = cx + R * Math.cos(a - Math.PI / 2), y = cy + R * Math.sin(a - Math.PI / 2);
-    s.addShape(S.ISOSCELES_TRIANGLE, { x: x - 0.17, y: y - 0.17, w: 0.34, h: 0.34, rotate: deg + 90, fill: { color: C.accent1 }, line: { type: "none" } });
-  }
-  s.addNotes(NOTE("posfb"));
+  text(s, L("Blood volume returns to normal — this is also how blood sugar is regulated.", "혈액량이 정상으로 돌아온다 — 혈당도 이런 방식으로 조절된다."), LX, 6.43, LW, 0.42, { fontSize: 16, italic: true, color: C.accent4, valign: "middle" });
+  // ---- right: positive feedback, childbirth in brief (covered in 32.1)
+  const RX = 8.6, RW = 12.73 - RX;
+  card(s, RX, 1.55, RW, 5.3, { fill: C.accent1, transparency: 88, r: 0.16 });
+  text(s, L([b("Positive feedback", { color: C.accent1, breakLine: true }), t("rare and temporary", { fontSize: 16, color: C.accent4 })], [b("양성피드백", { color: C.accent1, breakLine: true }), t("드물고 일시적", { fontSize: 16, color: C.accent4 })]), RX + 0.25, 1.65, RW - 0.4, 0.8, { fontSize: 20 });
+  text(s, L("The response enhances the change — e.g., childbirth:", "반응이 변화를 더 키운다 — 예: 출산"), RX + 0.25, 2.45, RW - 0.4, 0.6, { fontSize: 16 });
+  const nodes = L(["Baby’s head stretches the cervix", "Nerve signals → oxytocin released", "Stronger uterine contractions"], ["아기 머리가 자궁경부를 늘림", "신경 신호 → 옥시토신 분비", "더 강한 자궁 수축"]);
+  const nx = RX + 0.25, nw = RW - 0.95, nh = 0.6;
+  nodes.forEach((n, i) => {
+    const y = 3.12 + i * 0.85;
+    s.addText(n, { shape: S.ROUNDED_RECTANGLE, x: nx, y, w: nw, h: nh, rectRadius: 0.12, fill: { color: HEX.white }, line: { color: C.accent1, width: 1.75 }, fontSize: 15, color: C.text1, align: "center", valign: "middle", margin: 0.05, isTextBox: true });
+    if (i < 2) arrow(s, nx + nw / 2, y + nh + 0.02, nx + nw / 2, y + 0.85 - 0.02, { col: C.accent1, w: 2.25 });
+  });
+  // loop back from the last node to the first
+  const yTop = 3.12 + nh / 2, yBot = 3.12 + 2 * 0.85 + nh / 2, xr = nx + nw + 0.3;
+  polyline(s, [[nx + nw, yBot], [xr, yBot], [xr, yTop], [nx + nw + 0.04, yTop]], { col: C.accent1, w: 2.25 });
+  text(s, L([b("Ends at birth: "), t("the cervix is no longer stretched, so oxytocin release stops.")], [b("출산하면 끝: "), t("자궁경부가 더 이상 늘어나지 않아 옥시토신 분비가 멈춘다.")]), RX + 0.25, 5.65, RW - 0.4, 0.8, { fontSize: 15 });
+  text(s, L("(covered in our 32.1 presentation)", "(32.1 발표에서 다룬 내용)"), RX + 0.25, 6.43, RW - 0.4, 0.35, { fontSize: 13, italic: true, color: C.accent4 });
+  s.addNotes(NOTE("feedback"));
 };
 
 SL.summary = async () => {
@@ -837,7 +817,7 @@ const ORDER = ["§Opening", "title", "roadmap",
   "§1. Three Classes", "classes", "effects",
   "§2. Steroid Hormones", "steroid", "steroidEx",
   "§3. Peptide & Amino Acid Derived", "peptide", "epinephrine", "insulin", "compare",
-  "§4. Feedback", "negfb", "posfb",
+  "§4. Feedback", "feedback",
   "§Wrap-up", "summary", "quiz1", "quiz1a", "quiz2", "quiz2a", "refs"];
 const SECTION_KO = { "Opening": "도입", "1. Three Classes": "1. 호르몬의 세 종류", "2. Steroid Hormones": "2. 스테로이드 호르몬", "3. Peptide & Amino Acid Derived": "3. 펩타이드·아미노산 유도체 호르몬", "4. Feedback": "4. 피드백", "Wrap-up": "마무리 · 퀴즈" };
 
